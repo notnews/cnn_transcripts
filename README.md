@@ -98,7 +98,7 @@ Code is MIT. The transcripts are CNN's; the Dataverse copy is restricted to rese
 - [notnews/archive_news_cc](https://github.com/notnews/archive_news_cc) — Closed captions from Internet Archive TV News, 2009–2023
 - [notnews/top_news](https://github.com/notnews/top_news) — Collecting news URLs hourly from major national news sites since 2022
 
-✨ _Powered by [Adjacent](https://github.com/gojiplus/adjacent)_ 🚀
+_Powered by [Adjacent](https://github.com/gojiplus/adjacent)_
 
 <!-- adjacent:end -->
 
