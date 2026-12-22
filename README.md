@@ -1,15 +1,17 @@
 ## CNN Transcripts 2000--2025
 
-[![Data: Dataverse](https://img.shields.io/badge/data-10.7910%2FDVN%2FISDPJU-blue)](https://doi.org/10.7910/DVN/ISDPJU)
+[![CNN data on Zenodo](https://zenodo.org/badge/DOI/10.5281/zenodo.25476484.svg)](https://doi.org/10.5281/zenodo.25476484)
 [![License: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE)
 
-Every transcript CNN published at [transcripts.cnn.com](https://transcripts.cnn.com/) from 2000-01-01 to 2025-03-15: 336,902 show segments, each with program, subhead, air date and time, and the full text. This repository holds the scraper that produced the corpus and the record of how each era of CNN's site was parsed. The corpus itself lives on Harvard Dataverse at [doi:10.7910/DVN/ISDPJU](https://doi.org/10.7910/DVN/ISDPJU); for copyright reasons access is restricted to research use.
+The collection contains 336,902 rows from [CNN](https://transcripts.cnn.com/) spanning January 1, 2000 through March 15, 2025. This count includes repeated URLs and empty records. This repository holds the scraper and documents how it parsed each era of CNN's site.
 
 ### Data
 
-The Dataverse dataset holds eight CSV files, one per scraping run:
+Sign in to [CNN Transcripts V6 on Zenodo](https://doi.org/10.5281/zenodo.25476484), select **Request access**, and describe your research project. Access is restricted to research use.
 
-| File | Aired | Segments |
+V6 includes a source index, recovered pages, and evening program coverage alongside the eight original archives from [Harvard Dataverse V5](https://doi.org/10.7910/DVN/ISDPJU). Each archive contains one CSV per scraping run.
+
+| File | Aired | Source rows |
 |---|---|---|
 | `cnn-1.csv` | 2000-01-01 to 2000-04-20 | 7,017 |
 | `cnn-2.csv` | 2000-04-21 to 2001-04-03 | 21,381 |
@@ -82,11 +84,11 @@ Development: `uv run ruff check . && uv run ruff format --check . && uv run pyte
 
 ### Citation
 
-See [CITATION.cff](CITATION.cff). Please cite the Dataverse DOI for the data.
+Cite [Zenodo V6](https://doi.org/10.5281/zenodo.25476484) for the updated data. For the original collection, see [CITATION.cff](CITATION.cff).
 
 ### License
 
-Code is MIT. The transcripts are CNN's; the Dataverse copy is restricted to research use.
+Code is MIT. CNN owns the transcripts. Access is restricted to research use.
 
 <!-- adjacent:start -->
 
