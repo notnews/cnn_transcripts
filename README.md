@@ -44,6 +44,8 @@ V6 includes a source index, recovered pages, and evening program coverage alongs
 
 ### Coverage
 
+See [CNN coverage by program and year](https://github.com/notnews/tv_news/blob/main/coverage/cnn.md) for the V6 audit of three evening series from 2010 through 2024. The tables distinguish missing text, non-airing notices and additional transcripts.
+
 CNN began posting transcripts online around 1999-10-01, and its own index for late 1999 still exists at [edition.cnn.com/TRANSCRIPTS/1999.10.01.html](http://edition.cnn.com/TRANSCRIPTS/1999.10.01.html), but every transcript it links to returns "Page not found", so the corpus starts on 2000-01-01.
 
 The Internet Archive does not extend this. Its CDX index holds only two distinct CNN transcript URLs captured before 2000 (`/TRANSCRIPTS/9812/16/blair/` and `/TRANSCRIPTS/9904/28/pin.00.html`), and the eight 1999 daily index pages it captured are mostly redirects. Archive Team's [CNN Transcript Collection 2000-2012](https://archive.org/details/cnn-transcripts-2000-2012) (1 GB) overlaps the range already covered here and could serve as a completeness check, not an extension. Pre-2000 CNN transcripts exist in full text only in Nexis Uni, which requires institutional access.
