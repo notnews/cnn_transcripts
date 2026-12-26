@@ -42,7 +42,7 @@ TRANSCRIPT_HREF = re.compile(
 # dropped the date on single-digit hours.
 AIRED = re.compile(
     r"Aired\s+(?P<date>[A-Za-z]+\.?\s+\d{1,2},\s+\d{4})"
-    r"\s*-\s*(?P<time>\d{1,2}:\d{2})\s*(?P<ampm>[ap]\.?m\.?)?"
+    r"\s*-\s*(?:(?P<time>\d{1,2}:(?:\d{2}|0))(?!\d)\s*(?P<ampm>[ap]\.?m\.?)?|(?=ET\b))"
     r"\s*(?P<tz>[A-Z]{2,4})?",
     re.IGNORECASE,
 )
@@ -107,13 +107,15 @@ def parse_aired(text: str) -> Aired:
     match = AIRED.search(normalize_space(text))
     if not match:
         return Aired()
-    when = f"{match['date']} {match['time']} {match['ampm'] or ''}".strip()
+    # CNN sometimes prints just the date and ET, or a single zero minute.
+    clock = match["time"] or ""
+    when = f"{match['date']} {clock} {match['ampm'] or ''}".strip()
     try:
         parsed = dateparser.parse(when)
     except (ValueError, OverflowError):
         return Aired()
     tz = match["tz"].upper() if match["tz"] else None
-    return Aired(parsed.date(), parsed.strftime("%H:%M"), tz)
+    return Aired(parsed.date(), parsed.strftime("%H:%M") if clock else None, tz)
 
 
 def parse_index(html: str, base_url: str) -> list[str]:

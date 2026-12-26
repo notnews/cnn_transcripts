@@ -34,6 +34,16 @@ Both counts use the same 39,391 scheduled dates. The later recoveries are separa
 
 The eight archives from [Harvard Dataverse V5](https://doi.org/10.7910/DVN/ISDPJU), preserved in [Zenodo V6](https://doi.org/10.5281/zenodo.25476484), contain **336,902 source rows**. This count includes repeated URLs, non-airing notices and blank records. The [V6 coverage audit](https://github.com/notnews/tv_news/blob/main/coverage/cnn.md) covers three evening programs from 2010 through 2024.
 
+### V6 audit details
+
+V6 preserves the eight archives and readme from [Harvard V5](https://doi.org/10.7910/DVN/ISDPJU). Download `cnn-audit.zip` for the source index and recovered pages, and `CNN-coverage-2010-2024-revision-2.zip` for the evening program calendars. The source index identifies 1,981 blank text fields and 10,964 exact repeats of earlier nonempty fields. Repeated notices can appear on unrelated dates.
+
+The [coverage audit](coverage-audit.md) distinguishes missing pages from non-airing notices. Twelve recovered CNN pages supply ten empty source rows and two previously absent URLs. For example, row 61,226 of `cnn-7.csv.gz` corresponds to [OutFront on March 14, 2019](https://transcripts.cnn.com/show/ebo/date/2019-03-14/segment/01).
+
+The [coverage audit](coverage-audit.md) compares scheduled shows, CNN index links and independent recordings. For three evening programs in 2010–2024, the Harvard release has text for **9,070 of 9,473 weekday show-dates (95.75%)** after excluding 372 dates with only non-airing notices. Keeping every weekday gives 9,070 of 9,845 (92.13%). Additional research copies remain separate from the published files.
+
+### Source inventory
+
 | File | Aired | Source rows |
 |---|---|---|
 | `cnn-1.csv` | 2000-01-01 to 2000-04-20 | 7,017 |

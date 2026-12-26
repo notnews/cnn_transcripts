@@ -17,7 +17,8 @@ def _build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("scrape", help="append transcripts for a date range to JSONL")
     s.add_argument("--start", type=date.fromisoformat, required=True)
-    s.add_argument("--end", type=date.fromisoformat, default=date.today())  # noqa: DTZ011
+    today = date.today()  # noqa: DTZ011
+    s.add_argument("--end", type=date.fromisoformat, default=today)
     s.add_argument("--out", type=Path, default=Path("data/cnn.jsonl"))
     s.add_argument("--log", type=Path, default=Path("data/scrape.log"))
     s.add_argument("--rpm", type=int, default=60, help="requests per minute")
