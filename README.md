@@ -1,34 +1,44 @@
 # CNN Transcripts, 2000–2025
 
-[![CNN data on Zenodo](https://zenodo.org/badge/DOI/10.5281/zenodo.25556385.svg)](https://doi.org/10.5281/zenodo.25556385)
+[![CNN data on Zenodo](https://zenodo.org/badge/DOI/10.5281/zenodo.25668135.svg)](https://doi.org/10.5281/zenodo.25668135)
 [![License: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE)
 
-The [V7 release on Zenodo](https://doi.org/10.5281/zenodo.25556385) contains **327,612 CNN transcript pages** dated January 1, 2000 through March 15, 2025. A page can cover a single segment, an hour or a longer broadcast. [CNN’s website](https://transcripts.cnn.com/) includes international programming and does not consistently identify the feed.
+[Version 8 on Zenodo](https://doi.org/10.5281/zenodo.25668135) contains **327,612 CNN website pages and 2,320 additional texts**. The website pages span January 1, 2000 through March 15, 2025 by URL date. A page can cover part of a show, an hour or a longer broadcast. [CNN’s website](https://transcripts.cnn.com/) includes international programming and does not consistently identify the feed.
 
 ## Get the data
 
-Sign in to [Zenodo](https://zenodo.org/records/25556385), select **Request access** and describe your research project. Access is restricted to research use.
+Sign in to [Zenodo](https://zenodo.org/records/25668135), select **Request access** and describe your research project. Access is restricted to research use. Start with `CNN-README.md` for field definitions and examples.
 
-| If you want to… | Start with |
+| Research question | Where to start |
 |---|---|
-| Analyze transcript text | `cnn-transcripts.parquet` and the field guide in `CNN-README.md`. Each row represents one website page with text. |
-| Measure coverage | `cnn-shows.csv` for totals by program and `cnn-dates.csv` for individual dates, including those with no text. |
-| Rebuild V7 | `cnn-reproduction.zip` for code, schedules, tests and saved CNN responses. Get the original inputs from [V6](https://doi.org/10.5281/zenodo.25476484) and follow `CNN-README.md`. |
+| What did CNN publish? | `cnn-transcripts.parquet` contains one row per website URL. It preserves the original headings and dates alongside proposed corrections and repeat judgments. |
+| What else survives? | `cnn-recoveries.parquet` contains archived CNN pages, Internet Archive and UCLA LACC captions, and licensed documents including NewsBank. Different sources can cover the same dialogue. |
+| Which dates have text? | `cnn-dates.csv` includes every scheduled program-date, including gaps. `cnn-shows.csv` summarizes them by program. |
+| How can I reproduce V8? | `cnn-reproduction.zip` includes scripts, schedules and the evidence used to build V8 from the [V7 page and date files](https://doi.org/10.5281/zenodo.25556385). `SHA256SUMS.txt` checks the downloads. |
 
-V7 includes 12 pages recovered for V6 and 957 more recovered from CNN. It preserves the original row references and flags identical text across different URLs. Use the table directly without appending the saved responses.
+## What changed in V8
+
+V8 keeps every V7 URL. It [repairs 404 page bodies](https://github.com/notnews/tv_news/blob/main/coverage/cnn_v7.md), removing duplicated halves on 403 pages and restoring a Larry King transcript that contained only an editor’s note. For example, the [November 25, 2003 page](https://transcripts.cnn.com/show/lkl/date/2003-11-25/segment/00) went from nine words to 8,559.
+
+For [program names](https://github.com/notnews/tv_news/blob/main/coverage/cnn_labels.md), use `program_supported` where available and otherwise keep `program`. The [repeat review](https://github.com/notnews/tv_news/blob/main/coverage/cnn_repeats.md) and [recording comparisons](https://github.com/notnews/tv_news/blob/main/coverage/cnn_unmarked.md) distinguish copied text from evidence that a program aired twice.
+
+For event studies, check [the date decisions](https://github.com/notnews/tv_news/blob/main/coverage/cnn_dating.md). At 17 URLs, the Wayback Machine preserved earlier transcripts that CNN later replaced with other stories. Join `dating_version` in the page table to `ref` in the recovery table to read the earlier text. Both versions survive.
 
 ## Coverage
 
-Across **16 selected programs through 2024**, V7 has text for **37,485 of 39,391 scheduled program-dates** (about 95%). A program-date is one show on one scheduled day. Even a single segment counts, and the schedule includes holidays and preemptions. This measure cannot establish whether a full episode survives.
+Across **16 selected programs through 2024**, V8 has some text for **37,641 of 39,391 scheduled program-dates** (about 96%). A program-date is one show on one scheduled day. A single segment counts, and holidays and preemptions stay in the schedule. This measure cannot establish whether a full episode survives.
 
-For example, V7 has 7,934 pages for *Anderson Cooper 360* on 5,235 of 5,562 scheduled dates. To calculate coverage for a period, filter `cnn-dates.csv` by show and date, then average `with_text`. Use `n_transcripts` to count pages.
+| Evidence on the same schedule | Dates added | Dates with text |
+|---|---:|---:|
+| [V7 website pages](https://github.com/notnews/tv_news/blob/main/coverage/cnn_v7.md) | — | 37,485 |
+| Existing pages filed under other codes | 42 | 37,527 |
+| [Newly recovered texts](https://github.com/notnews/tv_news/blob/main/coverage/cnn_wayback.md) | 114 | 37,641 |
 
-| Evidence | Dates with text | What it includes |
-|---|---:|---|
-| [Published V7](https://github.com/notnews/tv_news/blob/main/coverage/cnn_v7.md) | 37,485 | CNN website pages in the Zenodo download |
-| [Subsequent research](https://github.com/notnews/tv_news/blob/main/coverage/cnn_wayback.md) | 37,641 | V7 plus later recoveries, including archived pages and additional sources |
+Only 193 of the 2,320 recoveries fill uncovered dates. For instance, [two Larry King editions](https://github.com/notnews/tv_news/blob/main/coverage/cnn_handoffs.md) on January 20, 2004 count once. The remaining texts cover dates already represented, other versions, a repeat or [programming outside the schedule](https://github.com/notnews/tv_news/blob/main/coverage/cnn_outside.md).
 
-Both counts use the same 39,391 scheduled dates. The later recoveries are separate from V7. The [date review](https://github.com/notnews/tv_news/blob/main/coverage/cnn_dating.md) also found 17 earlier transcripts at URLs now carrying different stories. The recoveries leave the calendar counts unchanged. See the [page-level decisions](https://github.com/notnews/tv_news/blob/main/coverage/cnn_dating_decisions.csv) before using URL dates to study individual events.
+To calculate coverage for a period, filter `cnn-dates.csv` by `show` and `date`, then average `with_text`. For *Anderson Cooper 360*, coverage rose from 5,235 to 5,263 of 5,562 scheduled dates. The [program-year counts](https://github.com/notnews/tv_news/blob/main/coverage/cnn_wayback_years.csv) are public.
+
+Eight documented preemptions and 1,742 unresolved dates account for the rest. A [stricter count](https://github.com/notnews/tv_news/blob/main/coverage/cnn_unmarked.md#what-this-changes-for-coverage) sets aside nine more dates with evidence of replacement programming and retains four dates supported by captions. That leaves 37,632 of 39,391.
 
 ## Original source files
 
@@ -59,7 +69,7 @@ The [coverage audit](coverage-audit.md) compares scheduled shows, CNN index link
 
 ### Legacy CSV conversion
 
-The table below describes the scraper’s `to-parquet` command. For the published V7 schema and additional fields, see `CNN-README.md` in the download.
+The table below describes the scraper’s `to-parquet` command. For the published V8 schema and additional fields, see `CNN-README.md` in the download.
 
 | CSV | Parquet | Notes |
 |---|---|---|
@@ -97,7 +107,7 @@ The scripts that produced the eight CSVs are preserved at commit [`26aa2e1`](htt
 
 ## Scraper usage
 
-These commands collect new pages and convert legacy CSVs. To reproduce V7, use the release archive described above.
+These commands collect new pages and convert legacy CSVs. To reproduce V8, use the release archive described above.
 
 ```bash
 uv sync --group dev
@@ -119,13 +129,13 @@ Run the development checks with `uv run ruff check . && uv run ruff format --che
 
 ## Citation
 
-Gaurav Sood (2026). *CNN Transcripts, 2000–2025, with Program Coverage through 2024* (Version 7.0). Zenodo. [https://doi.org/10.5281/zenodo.25556385](https://doi.org/10.5281/zenodo.25556385)
+Gaurav Sood (2026). *CNN Transcripts, 2000–2025, with Program Coverage through 2024* (Version 8.0). Zenodo. [https://doi.org/10.5281/zenodo.25668135](https://doi.org/10.5281/zenodo.25668135)
 
-For the original Harvard Dataverse collection, see [CITATION.cff](CITATION.cff).
+The [original Harvard Dataverse collection](https://doi.org/10.7910/DVN/ISDPJU) is by Gaurav Sood and Suriyan Laohaprapanon. See [CITATION.cff](CITATION.cff) for both references.
 
 ## License
 
-Code is MIT. CNN owns the transcripts. Access is restricted to research use.
+The code is under the MIT license. Data access is restricted to research use. Rights remain with the respective owners.
 
 <!-- adjacent:start -->
 

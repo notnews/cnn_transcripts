@@ -23,7 +23,7 @@ dependencies = [
 [project.urls]
 Homepage = "https://github.com/notnews/cnn_transcripts"
 Repository = "https://github.com/notnews/cnn_transcripts"
-Data = "https://doi.org/10.7910/DVN/ISDPJU"
+Data = "https://doi.org/10.5281/zenodo.25668135"
 
 [project.scripts]
 cnn-transcripts = "cnn_transcripts.cli:main"
