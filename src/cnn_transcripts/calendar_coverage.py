@@ -68,7 +68,7 @@ def recording_status(recorded, show, hours):
 
 
 def rates(counts):
-    """Calculate all rates from counts so totals weight each date equally."""
+    """Calculate all rates from counts so totals weight each show-date equally."""
     regular = counts["regular_dates"]
     adjusted = regular - counts["notice_only"]
     sensitivity = adjusted + counts["notice_same_slot"]

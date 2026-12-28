@@ -21,6 +21,11 @@ CALENDAR = Path("data/calendar")
 ROOT = Path("data/zenodo")
 
 
+def caption_digest(body):
+    """Keep the inventory's empty field for a recording without captions."""
+    return hashlib.sha256(body.encode()).hexdigest() if body.strip() else ""
+
+
 def evidence():
     """Use saved HTML before requesting any missing recording, one at a time."""
     ids = {
@@ -52,7 +57,7 @@ def evidence():
                     raise ValueError(f"Unrecognized details page for {identifier}")
                 write_atomic(cache, html, compress=True)
             body = parse_captions(html)
-            digest = hashlib.sha256(body.encode()).hexdigest() if body.strip() else ""
+            digest = caption_digest(body)
             results.append(
                 {
                     "identifier": identifier,
@@ -104,7 +109,7 @@ def compare_dates(index):
         if path.suffix == ".gz":
             html = gzip.decompress(html)
         body = parse_captions(html)
-        if hashlib.sha256(body.encode()).hexdigest() != row["text_sha256"]:
+        if caption_digest(body) != row["text_sha256"]:
             raise ValueError(path)
         day = local_start(row["identifier"]).date().isoformat()
         candidates = [
