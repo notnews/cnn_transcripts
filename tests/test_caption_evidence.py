@@ -210,3 +210,41 @@ def test_newsroom_year_correction_is_bound_to_page_and_body():
     assert verified_air_date(raw, url, "other") is None
     assert verified_air_date(raw, url.replace(".04", ".05"), digest) is None
     assert verified_air_date(date(2007, 2, 13), url, digest) == date(2007, 2, 13)
+
+
+def test_captionless_recording_survives_comparison(tmp_path, monkeypatch):
+    import sqlite3
+    from contextlib import nullcontext
+
+    from cnn_transcripts import inventory
+    from cnn_transcripts.calendar_coverage import read, write
+
+    # The archive parser is only needed for the optional recording comparison.
+    pytest.importorskip("archive_news_cc")
+    from cnn_transcripts import caption_evidence as ce
+
+    monkeypatch.setattr(ce, "ROOT", tmp_path)
+    monkeypatch.setattr(ce, "CALENDAR", tmp_path)
+    monkeypatch.setattr(ce, "make_session", lambda **kwargs: nullcontext())
+    monkeypatch.setattr(inventory, "source_rows", lambda path: nullcontext([]))
+    identifier = "CNNW_20110705_020000_Test"
+    write(
+        tmp_path / "cnn-evening.csv",
+        [{"matching_ids": identifier, "evidence": "recording_lead"}],
+    )
+    page = tmp_path / "notice-recordings" / (identifier + ".html")
+    page.parent.mkdir()
+    page.write_text("<html></html>")
+    index = tmp_path / "index.db"
+    db = sqlite3.connect(index)
+    db.execute("CREATE TABLE pages(number,code,body,day)")
+    db.close()
+    ce.evidence()
+    ce.compare_dates(index)
+    (row,) = read(tmp_path / "cnn-archive-matches.csv")
+    assert row["words"] == "0"
+    assert row["text_sha256"] == row["shared"] == row["best_row"] == ""
+
+    page.write_text('<div class="snipin nosel">changed</div>')
+    with pytest.raises(ValueError, match=identifier):
+        ce.compare_dates(index)
