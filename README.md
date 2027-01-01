@@ -141,11 +141,11 @@ The code is under the MIT license. Data access is restricted to research use. Ri
 
 ## 🔗 Adjacent Repositories
 
-- [notnews/fox_news_transcripts](https://github.com/notnews/fox_news_transcripts) — Fox News Transcripts 2003--2025
-- [notnews/msnbc_transcripts](https://github.com/notnews/msnbc_transcripts) — MSNBC Transcripts: 2008–2022
-- [notnews/nbc_transcripts](https://github.com/notnews/nbc_transcripts) — NBC-hosted MSNBC transcripts 2008–2014
-- [notnews/archive_news_cc](https://github.com/notnews/archive_news_cc) — Closed captions from Internet Archive TV News, 2009–2023
-- [notnews/top_news](https://github.com/notnews/top_news) — Collecting news URLs hourly from major national news sites since 2022
+- [notnews/tv_transcripts_fox](https://github.com/notnews/tv_transcripts_fox) — Fox News transcripts and captions, 2003–2022. Data on Zenodo; request access there.
+- [notnews/tv_transcripts_msnbc](https://github.com/notnews/tv_transcripts_msnbc) — MSNBC Transcripts: 2008–2022
+- [notnews/tv_transcripts_nbc](https://github.com/notnews/tv_transcripts_nbc) — NBC-hosted MSNBC transcripts 2008–2014
+- [notnews/tv_transcripts_coverage](https://github.com/notnews/tv_transcripts_coverage) — Transcript coverage by network, program and year, with methods and evidence for interpreting gaps.
+- [notnews/tv_captions_archive](https://github.com/notnews/tv_captions_archive) — Closed captions from Internet Archive TV News, 2009–2023
 
 _Powered by [Adjacent](https://github.com/gojiplus/adjacent)_
 
